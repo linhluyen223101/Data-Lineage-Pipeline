@@ -1,0 +1,61 @@
+[2026-04-21T03:45:36.796+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-04-21T03:45:36.815+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: postgres_etl_dataset_manual.prepare_source manual__2026-04-21T03:44:04.692898+00:00 [queued]>
+[2026-04-21T03:45:36.828+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: postgres_etl_dataset_manual.prepare_source manual__2026-04-21T03:44:04.692898+00:00 [queued]>
+[2026-04-21T03:45:36.829+0000] {taskinstance.py:2884} INFO - Starting attempt 2 of 2
+[2026-04-21T03:45:36.860+0000] {taskinstance.py:2907} INFO - Executing <Task(SQLExecuteQueryOperator): prepare_source> on 2026-04-21 03:44:04.692898+00:00
+[2026-04-21T03:45:36.883+0000] {standard_task_runner.py:72} INFO - Started process 1173 to run task
+[2026-04-21T03:45:36.898+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'postgres_etl_dataset_manual', 'prepare_source', 'manual__2026-04-21T03:44:04.692898+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/process_2.py', '--cfg-path', '/tmp/tmpiyrml26t']
+[2026-04-21T03:45:36.910+0000] {standard_task_runner.py:105} INFO - Job 15: Subtask prepare_source
+[2026-04-21T03:45:37.008+0000] {task_command.py:467} INFO - Running <TaskInstance: postgres_etl_dataset_manual.prepare_source manual__2026-04-21T03:44:04.692898+00:00 [running]> on host d242e343ec09
+[2026-04-21T03:45:37.108+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='postgres_etl_dataset_manual' AIRFLOW_CTX_TASK_ID='prepare_source' AIRFLOW_CTX_EXECUTION_DATE='2026-04-21T03:44:04.692898+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-21T03:44:04.692898+00:00'
+[2026-04-21T03:45:37.241+0000] {base.py:84} INFO - Retrieving connection 'pst_new'
+[2026-04-21T03:45:37.295+0000] {base.py:84} INFO - Retrieving connection 'pst_new'
+[2026-04-21T03:45:37.300+0000] {base.py:84} INFO - Retrieving connection 'pst_new'
+[2026-04-21T03:45:37.433+0000] {sql.py:814} INFO - Running statement: SELECT CURRENT_SCHEMA;, parameters: None
+[2026-04-21T03:45:37.449+0000] {sql.py:823} INFO - Rows affected: 1
+[2026-04-21T03:45:37.744+0000] {client.py:121} INFO - OpenLineageClient will use `http` transport
+[2026-04-21T03:45:37.978+0000] {adapter.py:167} INFO - Successfully emitted OpenLineage `START` event of id `019dae23-5654-7a14-87ff-5cad7c0a5aeb`
+[2026-04-21T03:45:38.019+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-04-21T03:45:38.044+0000] {sql.py:306} INFO - Executing: 
+        CREATE TABLE IF NOT EXISTS source_table_new (
+            id INT PRIMARY KEY,
+            name TEXT,
+            amount NUMERIC(10,2)
+        );
+
+        DELETE FROM source_table_new;
+
+        INSERT INTO source_table_new (id, name, amount)
+        VALUES
+            (1, 'alice', 100.50),
+            (2, 'bob', 200.75),
+            (3, 'charlie', 300.25);
+        
+[2026-04-21T03:45:38.059+0000] {base.py:84} INFO - Retrieving connection 'pst_new'
+[2026-04-21T03:45:38.085+0000] {base.py:84} INFO - Retrieving connection 'pst_new'
+[2026-04-21T03:45:38.139+0000] {sql.py:814} INFO - Running statement: 
+        CREATE TABLE IF NOT EXISTS source_table_new (
+            id INT PRIMARY KEY,
+            name TEXT,
+            amount NUMERIC(10,2)
+        );
+
+        DELETE FROM source_table_new;
+
+        INSERT INTO source_table_new (id, name, amount)
+        VALUES
+            (1, 'alice', 100.50),
+            (2, 'bob', 200.75),
+            (3, 'charlie', 300.25);
+        , parameters: None
+[2026-04-21T03:45:38.224+0000] {sql.py:823} INFO - Rows affected: 3
+[2026-04-21T03:45:38.309+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-04-21T03:45:38.311+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=postgres_etl_dataset_manual, task_id=prepare_source, run_id=manual__2026-04-21T03:44:04.692898+00:00, execution_date=20260421T034404, start_date=20260421T034536, end_date=20260421T034538
+[2026-04-21T03:45:38.414+0000] {base.py:84} INFO - Retrieving connection 'pst_new'
+[2026-04-21T03:45:38.440+0000] {sql.py:814} INFO - Running statement: SELECT CURRENT_SCHEMA;, parameters: None
+[2026-04-21T03:45:38.445+0000] {sql.py:823} INFO - Rows affected: 1
+[2026-04-21T03:45:38.502+0000] {client.py:121} INFO - OpenLineageClient will use `http` transport
+[2026-04-21T03:45:39.409+0000] {adapter.py:167} INFO - Successfully emitted OpenLineage `COMPLETE` event of id `019dae23-5654-7a14-87ff-5cad7c0a5aeb`
+[2026-04-21T03:45:39.485+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-04-21T03:45:39.510+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-04-21T03:45:39.523+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

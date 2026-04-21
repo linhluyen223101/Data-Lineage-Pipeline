@@ -1,0 +1,40 @@
+[2026-04-20T08:32:30.795+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-20T08:32:30.825+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: postgres_etl_demo.validate_target manual__2026-04-20T08:31:51.172535+00:00 [queued]>
+[2026-04-20T08:32:30.835+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: postgres_etl_demo.validate_target manual__2026-04-20T08:31:51.172535+00:00 [queued]>
+[2026-04-20T08:32:30.836+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 1
+[2026-04-20T08:32:30.862+0000] {taskinstance.py:2327} INFO - Executing <Task(SQLExecuteQueryOperator): validate_target> on 2026-04-20 08:31:51.172535+00:00
+[2026-04-20T08:32:30.873+0000] {standard_task_runner.py:63} INFO - Started process 129 to run task
+[2026-04-20T08:32:30.876+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'postgres_etl_demo', 'validate_target', 'manual__2026-04-20T08:31:51.172535+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/process.py', '--cfg-path', '/tmp/tmp6w00h_ik']
+[2026-04-20T08:32:30.881+0000] {standard_task_runner.py:91} INFO - Job 7: Subtask validate_target
+[2026-04-20T08:32:30.955+0000] {task_command.py:426} INFO - Running <TaskInstance: postgres_etl_demo.validate_target manual__2026-04-20T08:31:51.172535+00:00 [running]> on host dd03129b892a
+[2026-04-20T08:32:31.022+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='postgres_etl_demo' AIRFLOW_CTX_TASK_ID='validate_target' AIRFLOW_CTX_EXECUTION_DATE='2026-04-20T08:31:51.172535+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-20T08:31:51.172535+00:00'
+[2026-04-20T08:32:31.035+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.089+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.091+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.109+0000] {sql.py:457} INFO - Running statement: SELECT CURRENT_SCHEMA;, parameters: None
+[2026-04-20T08:32:31.112+0000] {sql.py:466} INFO - Rows affected: 1
+[2026-04-20T08:32:31.117+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py:407 AirflowProviderDeprecationWarning: Call to deprecated method _make_common_data_structure. (The `_make_serializable` method is deprecated and support will be removed in a future version of the common.sql provider. Please update the DbApiHook's provider to a version based on common.sql >= 1.9.1.)
+[2026-04-20T08:32:31.121+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.133+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.302+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-20T08:32:31.314+0000] {sql.py:276} INFO - Executing: 
+        SELECT COUNT(*) AS total_rows
+        FROM target_table;
+        
+[2026-04-20T08:32:31.316+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.337+0000] {sql.py:457} INFO - Running statement: 
+        SELECT COUNT(*) AS total_rows
+        FROM target_table;
+        , parameters: None
+[2026-04-20T08:32:31.343+0000] {sql.py:466} INFO - Rows affected: 1
+[2026-04-20T08:32:31.345+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-20T08:32:31.369+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=postgres_etl_demo, task_id=validate_target, execution_date=20260420T083151, start_date=20260420T083230, end_date=20260420T083231
+[2026-04-20T08:32:31.390+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.393+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.409+0000] {sql.py:457} INFO - Running statement: SELECT CURRENT_SCHEMA;, parameters: None
+[2026-04-20T08:32:31.413+0000] {sql.py:466} INFO - Rows affected: 1
+[2026-04-20T08:32:31.417+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.426+0000] {base.py:84} INFO - Using connection ID 'pg_etl' for task execution.
+[2026-04-20T08:32:31.696+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-20T08:32:31.710+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-20T08:32:31.711+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

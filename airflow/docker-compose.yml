@@ -1,0 +1,21 @@
+services:
+  airflow:
+    image: apache/airflow:2.11.0-python3.11
+    container_name: airflow-simple
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__OPENLINEAGE__NAMESPACE: "airflow-dev"
+      AIRFLOW__OPENLINEAGE__TRANSPORT: '{"type":"http","url":"http://host.docker.internal:5000","endpoint":"api/v1/lineage","timeout":5}'
+      AIRFLOW_CONN_PG_ETL: postgresql://marquez:marquez@host.docker.internal:5432/marquez
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+    command: >
+      bash -c "
+      pip install apache-airflow-providers-openlineage apache-airflow-providers-common-sql apache-airflow-providers-postgres &&
+      airflow standalone
+      "

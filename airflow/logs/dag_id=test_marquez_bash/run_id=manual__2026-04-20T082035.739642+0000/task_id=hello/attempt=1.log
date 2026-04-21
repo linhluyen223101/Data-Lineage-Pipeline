@@ -1,0 +1,21 @@
+[2026-04-20T08:20:48.406+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-20T08:20:48.486+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: test_marquez_bash.hello manual__2026-04-20T08:20:35.739642+00:00 [queued]>
+[2026-04-20T08:20:48.496+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: test_marquez_bash.hello manual__2026-04-20T08:20:35.739642+00:00 [queued]>
+[2026-04-20T08:20:48.498+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 1
+[2026-04-20T08:20:48.534+0000] {taskinstance.py:2327} INFO - Executing <Task(BashOperator): hello> on 2026-04-20 08:20:35.739642+00:00
+[2026-04-20T08:20:48.557+0000] {standard_task_runner.py:63} INFO - Started process 84 to run task
+[2026-04-20T08:20:48.651+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'test_marquez_bash', 'hello', 'manual__2026-04-20T08:20:35.739642+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/test.py', '--cfg-path', '/tmp/tmprfomniac']
+[2026-04-20T08:20:48.696+0000] {standard_task_runner.py:91} INFO - Job 3: Subtask hello
+[2026-04-20T08:20:49.301+0000] {task_command.py:426} INFO - Running <TaskInstance: test_marquez_bash.hello manual__2026-04-20T08:20:35.739642+00:00 [running]> on host ae1fe8610d17
+[2026-04-20T08:20:49.557+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='test_marquez_bash' AIRFLOW_CTX_TASK_ID='hello' AIRFLOW_CTX_EXECUTION_DATE='2026-04-20T08:20:35.739642+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-20T08:20:35.739642+00:00'
+[2026-04-20T08:20:50.248+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-20T08:20:50.380+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-20T08:20:50.384+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'echo hello marquez']
+[2026-04-20T08:20:50.489+0000] {subprocess.py:86} INFO - Output:
+[2026-04-20T08:20:50.566+0000] {subprocess.py:93} INFO - hello marquez
+[2026-04-20T08:20:50.574+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-04-20T08:20:50.578+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-20T08:20:50.704+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=test_marquez_bash, task_id=hello, execution_date=20260420T082035, start_date=20260420T082048, end_date=20260420T082050
+[2026-04-20T08:20:51.870+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-20T08:20:51.897+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-20T08:20:51.903+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

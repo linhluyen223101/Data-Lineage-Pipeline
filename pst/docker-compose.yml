@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:14
+    container_name: postgres-db
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=admin
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=marquez
+    healthcheck:
+      interval: 10s
+      timeout: 5s
+      retries: 5
